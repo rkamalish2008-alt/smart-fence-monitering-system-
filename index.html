@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Electric Fence Monitoring System 🌾⚡3D</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for modern tech & regional typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="smart-farming-body">
+
+  <!-- Top Agricultural Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <img src="images/logo_emblem.jpg" alt="AgriShield Logo" class="brand-logo-img">
+        <div>
+          <h1 id="txtTitle">Smart Electric Fence Monitoring System</h1>
+          <p class="subtitle" id="txtSubtitle">IoT & AI-Powered Agricultural Perimeter Security</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <!-- Mobile Login & Remote Control Auth Widget -->
+        <div class="mobile-login-widget" id="mobileLoginWidget">
+          <button id="btnOpenMobileAuthModal" class="btn-mobile-auth" title="Owner Mobile Login & Alert Control">
+            <span class="phone-icon">📱</span>
+            <span class="mobile-status-text" id="txtMobileAuthStatus">Mobile Control:</span>
+            <span class="mobile-number-pill" id="hdrMobileNumberPill">+91 73059 47022</span>
+          </button>
+          <button id="btnDisconnectMobile" class="btn-disconnect-mobile" title="Disconnect / Change Mobile Number">
+            <span>🔄 Switch</span>
+          </button>
+        </div>
+
+        <!-- AI Assistant Header Button -->
+        <button id="btnOpenAiChatHeader" class="btn-ai-assistant-hdr" title="Open AgriShield AI Assistant">
+          <span class="ai-icon">🤖</span>
+          <span>AI Assistant</span>
+        </button>
+        <!-- AI Field Camera Feed Button -->
+        <button id="btnOpenAiCamModal" class="btn-ai-camera">
+          <span class="cam-icon">🎥</span>
+          <span id="txtAiCamBtn">AI Field Cameras</span>
+        </button>
+        <!-- Backend & SQLite Database Indicator -->
+        <button id="dbStatusBadge" class="db-status-badge" title="FastAPI Backend & SQLite Database: Click to Inspect">
+          <span class="db-dot" id="dbDot"></span>
+          <span id="txtDbStatus">🗄️ SQLite DB: Online</span>
+        </button>
+        <!-- Language Selector Dropdown -->
+        <div class="lang-selector-wrap">
+          <span class="lang-icon">🌐</span>
+          <select id="langSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English 🇬🇧</option>
+            <option value="ta">தமிழ் (Tamil) 🇮🇳</option>
+            <option value="hi">हिंदी (Hindi) 🇮🇳</option>
+          </select>
+        </div>
+        <div class="live-clock" id="liveClock">00:00:00 PM</div>
+        <div class="system-badge badge-active" id="globalStatusBadge">
+          <span class="dot"></span>
+          <span id="globalStatusText">SYSTEM ACTIVE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Smart Farm System Status Strip -->
+  <div class="farm-status-strip">
+    <div class="farm-strip-container">
+      <div class="strip-item">
+        <span class="strip-icon">🌾</span>
+        <span><strong>Crop Sector:</strong> Paddy & Wheat Fields</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon">🚜</span>
+        <span><strong>Grid System:</strong> Solar IoT Hybrid</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon">⚡</span>
+        <span><strong>Perimeter:</strong> 2.4 km Multi-Strand Fence</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon">🚨</span>
+        <span><strong>Alarm Siren:</strong> Active Strobe System</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Security & Operational Monitoring Grid Bar -->
+  <div class="security-grid-strip">
+    <div class="security-strip-container">
+      <div class="security-header-wrap">
+        <span class="security-badge-icon">🛡️</span>
+        <div class="security-title-area">
+          <strong id="txtSecurityTitle">Perimeter Security & Automated Deterrent Grid:</strong>
+          <p id="txtSecuritySub">Real-time telemetry, automated acoustic deterrent sirens & high-voltage surge protection online across all 4 field zones.</p>
+        </div>
+        <div class="security-status-pills">
+          <span class="grid-pill"><span class="pill-dot"></span> 📡 Mesh IoT: ONLINE</span>
+          <span class="grid-pill"><span class="pill-dot"></span> ⚡ Energizer: 1.2 Hz</span>
+          <span class="grid-pill"><span class="pill-dot"></span> 🚨 Siren Grid: ARMED</span>
+          <span class="grid-pill"><span class="pill-dot"></span> 🛡️ Sector 1-4: SECURE</span>
+          <span class="grid-pill pill-mobile-active" id="pillMobileDispatch"><span class="pill-dot"></span> 📱 Alert SMS: +91 73059 47022</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="dashboard-main">
+
+    <!-- Smart Farm Perimeter Hero Showcase -->
+    <section class="farm-hero-section">
+      <div class="hero-image-card">
+        <div class="hero-content">
+          <div class="hero-pill-badge">
+            <span class="live-pulse-dot"></span>
+            <span>SMART PERIMETER SHIELD • ACTIVE PROTECTION</span>
+          </div>
+          <h2>2.4 km Multi-Strand Electric Security Grid</h2>
+          <p>Protecting paddy, wheat, and orchard crops with intelligent pulsed energizers, AI wildlife tracking, and automated emergency dispatches.</p>
+          <div class="hero-feature-tags">
+            <span class="hero-tag">⚡ 10 kV High-Voltage Pulse</span>
+            <span class="hero-tag">☀️ Solar + Hybrid Battery</span>
+            <span class="hero-tag">🐗 Humane Wildlife Deterrent</span>
+            <span class="hero-tag">🎥 AI Computer Vision CCTV</span>
+            <span class="hero-tag">📲 Real-Time SMS Telemetry</span>
+          </div>
+          <div class="hero-floating-stat-card">
+            <div class="stat-icon">🛡️</div>
+            <div>
+              <div class="stat-label">Perimeter Security</div>
+              <div class="stat-value">100% OPERATIONAL</div>
+              <div class="stat-sub">Zero Breach in Last 48h</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media-wrap">
+          <img src="images/hero_smart_fence.jpg" alt="Smart Agricultural Electric Fence Panorama" class="hero-bg-img">
+          <div class="hero-gradient-overlay"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulation Controls Panel -->
+    <section class="controls-section agri-panel">
+      <div class="section-title-wrap">
+        <h2><span class="icon">🎮</span> <span id="txtControlsTitle">Simulation Controls</span></h2>
+        <p id="txtControlsDesc">Click buttons below to simulate different real-world field conditions and trigger automated AI actions.</p>
+      </div>
+      <div class="button-group">
+        <button id="btnNormal" class="btn btn-normal">
+          <span class="btn-icon">🟢</span> <span id="txtBtnNormal">Normal Voltage</span>
+        </button>
+        <button id="btnHigh" class="btn btn-high">
+          <span class="btn-icon">🟡</span> <span id="txtBtnHigh">High Voltage</span>
+        </button>
+        <button id="btnDangerous" class="btn btn-dangerous">
+          <span class="btn-icon">🔴</span> <span id="txtBtnDangerous">Dangerous Voltage</span>
+        </button>
+        <button id="btnAnimal" class="btn btn-animal">
+          <span class="btn-icon">🚨</span> <span id="txtBtnAnimal">Simulate Animal Detection</span>
+        </button>
+        <button id="btnSendAlertToAll" class="btn btn-dispatch-all">
+          <span class="btn-icon">🚨</span> <span id="txtBtnSendAlert">Broadcast Emergency Alert</span>
+        </button>
+        <button id="btnReset" class="btn btn-reset">
+          <span class="btn-icon">🔄</span> <span id="txtBtnReset">Reset System</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Prominent Safety Alert Banner -->
+    <section class="safety-alert-section" id="safetyAlertSection">
+      <div class="alert-box alert-normal" id="safetyAlertBox">
+        <div class="alert-icon" id="safetyAlertIcon">🟢</div>
+        <div class="alert-content">
+          <h3 id="safetyAlertTitle">System Operating Normally</h3>
+          <p id="safetyAlertMessage">Fence perimeter is secure. Voltage levels are within safe agricultural boundaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split 2-Column Main View: 3D Visualizer + Override Panel (Left) & Core Cards (Right) -->
+    <div class="split-dashboard-container">
+
+      <!-- LEFT COLUMN: 3D Structure Visualizer & Override Control Panel -->
+      <div class="left-column">
+
+        <!-- 3D Multi-Strand Electric Fence Visualizer Card (CAD Model Style) -->
+        <div class="card visualizer-3d-card agri-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="card-icon">⚡3D</span>
+              <h3>CAD Multi-Strand Fence & Siren Model</h3>
+            </div>
+            <div class="card-header-actions">
+              <button id="btnToggleSound" class="btn-sound">🔊 Alarm Sound: ON</button>
+              <span class="status-indicator active" id="view3dStatus">LIVE CURRENT ACTIVE</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- 3D Canvas Container -->
+            <div class="canvas-3d-wrapper" id="fence3dContainer">
+              <canvas id="fence3dCanvas"></canvas>
+              <div class="canvas-overlay-tag">
+                <span class="pulse-dot-3d"></span> 6-Strand High-Voltage Strain Insulator Grid
+              </div>
+              <div class="alarm-siren-indicator hidden" id="alarmSirenOverlay">
+                🚨 ALARM SIREN ACTIVE — OBJECT TOUCH DETECTED!
+              </div>
+            </div>
+
+            <!-- 3D Interactive Touch Override Controls -->
+            <div class="touch-override-wrap">
+              <span class="touch-label">Simulate 3D Object Touch / Push Test:</span>
+              <div class="touch-btn-group">
+                <button id="btnTouchBranch" class="btn-touch btn-touch-branch">
+                  🌿 Push Tree Branch
+                </button>
+                <button id="btnTouchAnimal" class="btn-touch btn-touch-animal">
+                  🐗 Push Wild Boar
+                </button>
+                <button id="btnTouchMetal" class="btn-touch btn-touch-metal">
+                  🔩 Push Metal Rod
+                </button>
+                <button id="btnTouchClear" class="btn-touch btn-touch-clear">
+                  ✨ Clear Touch
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separate Dedicated OVERRIDE CONTROL PANEL -->
+        <div class="card override-panel-card agri-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="card-icon">🎛️</span>
+              <h3>System Override Control Panel</h3>
+            </div>
+            <span class="status-indicator warning" id="overrideModeTag">AUTO MODE</span>
+          </div>
+          <div class="card-body">
+            <p class="override-desc">Manual override tools for testing electrical current thresholds, push tests & siren alerts.</p>
+            
+            <!-- Manual Voltage Slider -->
+            <div class="override-field">
+              <div class="field-label-wrap">
+                <label for="voltageSlider">Manual Voltage Override:</label>
+                <span class="slider-val" id="sliderValText">5.2 kV</span>
+              </div>
+              <input type="range" id="voltageSlider" min="0" max="12" step="0.1" value="5.2" class="override-slider">
+            </div>
+
+            <!-- Push Object Through Fence Selector -->
+            <div class="override-field">
+              <label for="pushObjectSelect">Push Object / Animal Through Fence:</label>
+              <div class="push-btn-grid">
+                <button id="btnPushBoar" class="btn-push btn-push-animal">🐗 Push Wild Boar</button>
+                <button id="btnPushBranch" class="btn-push btn-push-branch">🌿 Push Tree Branch</button>
+                <button id="btnPushMetal" class="btn-push btn-push-metal">🔩 Push Metal Rod</button>
+                <button id="btnPushClear" class="btn-push btn-push-clear">✨ Reset Fence Contact</button>
+              </div>
+            </div>
+
+            <!-- Power Breaker Toggle Switch -->
+            <div class="override-field toggle-field">
+              <label>Manual Breaker Override:</label>
+              <button id="btnToggleBreaker" class="btn-toggle btn-breaker-on">
+                ⚡ Breaker: CLOSED (Power ON)
+              </button>
+            </div>
+
+            <!-- Force AI Risk Override -->
+            <div class="override-field">
+              <label for="overrideRiskSelect">Force AI Risk Level:</label>
+              <select id="overrideRiskSelect" class="override-select">
+                <option value="AUTO">-- Auto Risk Engine --</option>
+                <option value="LOW">Low Risk (Normal)</option>
+                <option value="MEDIUM">Medium Risk (Warning 1)</option>
+                <option value="HIGH">High Risk (Warning 2)</option>
+                <option value="CRITICAL">Critical Risk (Emergency)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Core Monitoring Cards -->
+      <div class="right-column">
+        <div class="cards-grid">
+
+          <!-- 1. Fence Status Card -->
+          <div class="card fence-card agri-card" id="fenceStatusCard">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-icon">🚧</span>
+                <h3 id="txtFenceCardTitle">Fence Status</h3>
+              </div>
+              <span class="status-indicator active" id="fenceIndicator">ACTIVE</span>
+            </div>
+            <div class="card-body">
+              <div class="status-display">
+                <div class="large-status" id="fenceStatusTitle">ACTIVE 🟢</div>
+                <p class="status-desc" id="fenceStatusDesc">Perimeter energized and actively protecting field.</p>
+              </div>
+              <div class="info-list">
+                <div class="info-item">
+                  <span class="info-label" id="lblBreaker">Breaker Circuit:</span>
+                  <span class="info-value" id="breakerStatus">CLOSED (Connected)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label" id="lblPowerSource">Power Source:</span>
+                  <span class="info-value" id="valPowerSource">Solar + Hybrid Battery</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label" id="lblPulseRate">Pulse Rate:</span>
+                  <span class="info-value" id="pulseRate">1.2 Hz (Standard)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Current Voltage Card -->
+          <div class="card voltage-card agri-card" id="voltageCard">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-icon">⚡</span>
+                <h3 id="txtVoltageCardTitle">Current Voltage</h3>
+              </div>
+              <span class="metric-badge badge-normal" id="voltageStateBadge">NORMAL</span>
+            </div>
+            <div class="card-body">
+              <div class="voltage-readout">
+                <span class="voltage-value" id="voltageValue">5.2</span>
+                <span class="voltage-unit">kV</span>
+              </div>
+              
+              <!-- Visual Voltage Gauge Bar -->
+              <div class="voltage-bar-container">
+                <div class="voltage-bar-fill" id="voltageBarFill" style="width: 52%;"></div>
+              </div>
+              <div class="voltage-bar-labels">
+                <span>0 kV</span>
+                <span>5.0 kV</span>
+                <span>8.0 kV</span>
+                <span>10+ kV</span>
+              </div>
+
+              <div class="info-list" style="margin-top: 15px;">
+                <div class="info-item">
+                  <span class="info-label" id="lblSafeRange">Safe Range:</span>
+                  <span class="info-value">4.5 kV - 6.0 kV</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label" id="lblCurrentCondition">Current Condition:</span>
+                  <span class="info-value" id="voltageConditionText">Optimal Operational Level</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Animal Intrusion Detection Card -->
+          <div class="card animal-card agri-card" id="animalCard">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-icon">🐗</span>
+                <h3 id="txtAnimalCardTitle">Animal Intrusion Detection</h3>
+              </div>
+              <span class="status-indicator clear" id="animalIndicator">CLEAR</span>
+            </div>
+            <div class="card-body">
+              <div class="animal-status-display" id="animalStatusDisplay">
+                <div class="no-intrusion" id="noIntrusionView">
+                  <div class="shield-icon">🛡️</div>
+                  <p id="txtNoIntrusionTitle">No Intrusion Detected</p>
+                  <span class="sub-text" id="txtNoIntrusionSub">Perimeter motion sensors active</span>
+                </div>
+                <div class="intrusion-detected hidden" id="intrusionView">
+                  <div class="animal-avatar" id="animalAvatar">🐗</div>
+                  <div class="intrusion-details">
+                    <h4 id="animalType">Wild Boar</h4>
+                    <p class="zone-text" id="animalZone">Field Zone 2 (East Orchard)</p>
+                    <p class="time-text" id="animalTime">10:42 AM</p>
+                    <span class="notif-pill" id="notifStatusPill">🛡️ Security Console Dispatched</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Camera Snapshot / Detection Preview -->
+              <div class="animal-detection-visual-wrap" id="animalVisualWrap">
+                <div class="animal-cam-media-box">
+                  <img src="images/wildlife_deterrent.jpg" alt="Wildlife Deterrent Camera Feed" class="animal-cam-preview-img" id="animalCamPreviewImg">
+                </div>
+                <div class="animal-cam-overlay-tag" id="animalCamOverlayTag">
+                  <span class="live-dot-red"></span>
+                  <span id="animalCamTagText">CAM 1: IR NIGHT SURVEILLANCE • PERIMETER CLEAR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. AI Monitoring Insight Card -->
+          <div class="card ai-card agri-card" id="aiCard">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="card-icon">🧠</span>
+                <h3 id="txtAiCardTitle">AI Monitoring Insight</h3>
+              </div>
+              <span class="ai-risk-badge risk-low" id="aiRiskBadge">LOW RISK</span>
+            </div>
+            <div class="card-body">
+              <div class="ai-insight-box">
+                <div class="ai-brain-pulse"></div>
+                <p class="ai-explanation" id="aiExplanation">
+                  Voltage operating within safe baseline parameters. No physical anomalies or animal contact detected across perimeter sensors.
+                </p>
+              </div>
+              <div class="ai-metrics">
+                <div class="ai-metric-item">
+                  <span class="metric-label" id="lblAnomalyScore">Anomaly Score</span>
+                  <span class="metric-val" id="aiAnomalyScore">0.02 (Normal)</span>
+                </div>
+                <div class="ai-metric-item">
+                  <span class="metric-label" id="lblPredictiveStatus">Predictive Status</span>
+                  <span class="metric-val" id="aiPredictiveStatus">Stable</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hardware & Infrastructure Gallery Section -->
+    <section class="hardware-gallery-section agri-panel">
+      <div class="section-title-wrap">
+        <h2><span class="icon">🖼️</span> <span>Perimeter Hardware & Smart Farm Infrastructure</span></h2>
+        <p>Field-deployed high-voltage controllers, AI computer vision night cameras, and multi-strand perimeter barriers.</p>
+      </div>
+
+      <div class="hardware-cards-grid">
+        <!-- 1. Solar Energizer Station -->
+        <div class="hardware-img-card">
+          <div class="hw-card-img-wrap">
+            <img src="images/solar_energizer_station.jpg" alt="Dual Solar-Hybrid Energizer Controller" class="hw-img" loading="lazy">
+          </div>
+          <div class="hw-card-body">
+            <span class="hw-badge">☀️ Power Station • Zone 4</span>
+            <h4>Dual Solar-Hybrid Energizer Hub</h4>
+            <p>Rugged IP67 weather-sealed unit generating 5.2 - 8.8 kV pulses (1.2 Hz) powered by monocrystalline solar PV and copper earthing grounding system.</p>
+            <div class="hw-meta-row">
+              <span class="hw-status-pill online">⚡ Pulse: 1.2 Hz</span>
+              <span class="hw-status-pill">🔋 Hybrid Battery: 99%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. AI Wildlife Deterrent -->
+        <div class="hardware-img-card">
+          <div class="hw-card-img-wrap">
+            <img src="images/wildlife_deterrent.jpg" alt="AI Wildlife Deterrent & Night Vision Camera" class="hw-img" loading="lazy">
+          </div>
+          <div class="hw-card-body">
+            <span class="hw-badge alert">🚨 Infrared CCTV • Zone 1-2</span>
+            <h4>AI Night Vision Wildlife Deterrent</h4>
+            <p>Thermal infrared CCTV cameras paired with real-time neural network detection track wild boars, blue bulls, and human trespassers before breach.</p>
+            <div class="hw-meta-row">
+              <span class="hw-status-pill alert">🐗 AI Tracking: Active</span>
+              <span class="hw-status-pill">🎯 Accuracy: 98.4%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 6-Strand High-Tensile Fence -->
+        <div class="hardware-img-card">
+          <div class="hw-card-img-wrap">
+            <img src="images/hero_smart_fence.jpg" alt="High-Tensile Electric Fence Perimeter Grid" class="hw-img" loading="lazy">
+          </div>
+          <div class="hw-card-body">
+            <span class="hw-badge">🛡️ Perimeter Grid • 2.4 km</span>
+            <h4>6-Strand High-Tensile Steel Grid</h4>
+            <p>Galvanized high-tensile wire with porcelain corner strain insulators, tension springs, and lightning arrestors protecting 4 agricultural field zones.</p>
+            <div class="hw-meta-row">
+              <span class="hw-status-pill online">⚡ 6 Strands Energized</span>
+              <span class="hw-status-pill">🌾 2.4 km Protected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section agri-panel">
+      <div class="section-title-wrap">
+        <h2><span class="icon">⚙️</span> <span id="txtHoiwTitle">How It Works — Automated System Workflow</span></h2>
+        <p id="txtHoiwDesc">End-to-end intelligent closed-loop security workflow from field sensors to owner notification.</p>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="workflow-step active-step" id="wfStep1">
+          <div class="step-num">1</div>
+          <div class="step-icon">📡</div>
+          <h4 id="txtStep1Title">Sensor Monitoring</h4>
+          <p id="txtStep1Desc">Voltage sensors & perimeter motion detectors measure fence status continuously.</p>
+        </div>
+
+        <div class="workflow-arrow">➔</div>
+
+        <div class="workflow-step" id="wfStep2">
+          <div class="step-num">2</div>
+          <div class="step-icon">🤖</div>
+          <h4 id="txtStep2Title">AI Analysis</h4>
+          <p id="txtStep2Desc">Real-time logic evaluates voltage trends & intrusion signals for anomalies.</p>
+        </div>
+
+        <div class="workflow-arrow">➔</div>
+
+        <div class="workflow-step" id="wfStep3">
+          <div class="step-num">3</div>
+          <div class="step-icon">🔍</div>
+          <h4 id="txtStep3Title">Detection Phase</h4>
+          <p id="txtStep3Desc">Identifies voltage spikes (High/Dangerous) or animal species & zone contact.</p>
+        </div>
+
+        <div class="workflow-arrow">➔</div>
+
+        <div class="workflow-step" id="wfStep4">
+          <div class="step-num">4</div>
+          <div class="step-icon">⚠️</div>
+          <h4 id="txtStep4Title">Warning Level</h4>
+          <p id="txtStep4Desc">Classifies severity (Warning 1, Warning 2, or Danger state).</p>
+        </div>
+
+        <div class="workflow-arrow">➔</div>
+
+        <div class="workflow-step" id="wfStep5">
+          <div class="step-num">5</div>
+          <div class="step-icon">🚨</div>
+          <h4 id="txtStep5Title">Emergency Broadcast</h4>
+          <p id="txtStep5Desc">Dispatches instant alert telemetry directly to central security & field deterrent sirens.</p>
+        </div>
+
+        <div class="workflow-arrow">➔</div>
+
+        <div class="workflow-step" id="wfStep6">
+          <div class="step-num">6</div>
+          <div class="step-icon">🛡️</div>
+          <h4 id="txtStep6Title">Safety Action</h4>
+          <p id="txtStep6Desc">Automated power cut-off on dangerous surge to protect lives & equipment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification History Log Section -->
+    <section class="notification-section agri-panel">
+      <div class="notif-header">
+        <div>
+          <h2><span class="icon">📜</span> <span id="txtNotifTitle">Notification History Log</span></h2>
+          <p id="txtNotifDesc">Live log of automated telemetry and security alerts dispatched across the farm network.</p>
+        </div>
+        <div class="notif-header-actions">
+          <span class="db-sync-pill" id="dbSyncPill">🗄️ SQLite Synchronized</span>
+          <a href="/docs" target="_blank" class="btn-api-docs" title="Open Interactive FastAPI Documentation">⚡ API Docs</a>
+          <button id="btnClearLog" class="btn-text">Clear History</button>
+        </div>
+      </div>
+
+      <div class="log-table-container">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th id="thTimestamp">Timestamp</th>
+              <th id="thCategory">Category</th>
+              <th id="thDetails">Log Details</th>
+              <th id="thRecipient">Dispatched To</th>
+              <th id="thStatus">Status</th>
+            </tr>
+          </thead>
+          <tbody id="notifLogBody">
+            <!-- Dynamic rows inserted by script.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Assistant Button (FAB) -->
+  <button id="aiChatToggleBtn" class="ai-fab-btn" aria-label="Open AgriShield AI Assistant">
+    <div class="fab-pulse-ring"></div>
+    <span class="fab-icon">🤖</span>
+    <span class="fab-badge" id="aiBadgeStatus">ONLINE</span>
+  </button>
+
+  <!-- Floating AI Assistant Chat Window -->
+  <div id="aiChatWindow" class="ai-chat-window hidden">
+    <!-- Chat Header -->
+    <div class="ai-chat-header">
+      <div class="ai-header-info">
+        <div class="ai-avatar-wrap">🤖</div>
+        <div>
+          <h3 id="txtAiAssistantTitle">AgriShield AI Assistant 🌾</h3>
+          <p class="ai-status-text"><span class="live-dot"></span> Live IoT Telemetry Connected</p>
+        </div>
+      </div>
+      <div class="ai-header-controls">
+        <button id="btnToggleAiVoice" class="ai-ctrl-btn" title="Toggle Voice Speech Synthesis">🔊 Voice: ON</button>
+        <button id="btnCloseAiChat" class="ai-ctrl-btn close-btn" title="Minimize Chat">&times;</button>
+      </div>
+    </div>
+
+    <!-- Quick Chips Area -->
+    <div class="ai-quick-chips">
+      <button class="chip-btn" data-query="current voltage">⚡ Current Voltage</button>
+      <button class="chip-btn" data-query="animal intrusion">🐗 Animal Detection</button>
+      <button class="chip-btn" data-query="my mobile number">📱 Linked Mobile</button>
+      <button class="chip-btn" data-query="security status">🛡️ Security Status</button>
+      <button class="chip-btn" data-query="emergency broadcast">🚨 Emergency Alert</button>
+      <button class="chip-btn" data-query="reset system">🔄 Reset System</button>
+    </div>
+
+    <!-- Chat Messages Scroll Area -->
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="chat-msg msg-ai">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-content">
+          <p>Hello! I am your <strong>AgriShield AI Assistant</strong> 🌾⚡</p>
+          <p>I monitor your 2.4 km multi-strand fence, voltage levels, animal intrusion sensors, and perimeter alerts in real time. How can I help you today?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Form -->
+    <form id="aiChatForm" class="ai-chat-form">
+      <input type="text" id="aiChatInput" placeholder="Ask AI about fence status, voltage, or alerts..." autocomplete="off" required>
+      <button type="submit" id="btnAiSend" class="btn-ai-send">
+        <span>Send</span> ➔
+      </button>
+    </form>
+  </div>
+
+  <!-- AI Field Camera Surveillance Modal -->
+  <div id="aiCameraModal" class="modal-backdrop hidden">
+    <div class="modal-card ai-cam-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">🎥</span>
+          <div>
+            <h3>AI Perimeter Camera Feed & Hardware Control</h3>
+            <p class="modal-sub">Real-time computer vision & live laptop webcam stream for perimeter breach detection.</p>
+          </div>
+        </div>
+        <button id="btnCloseAiCamModalX" class="modal-close-btn" title="Close Camera Feed">&times;</button>
+      </div>
+
+      <div class="ai-cam-body">
+        <!-- Hardware Camera Status & Access Banner -->
+        <div class="cam-hardware-banner" id="camHardwareBanner">
+          <div class="cam-status-left">
+            <span class="cam-status-dot" id="camStatusDot"></span>
+            <span id="camStatusText">Laptop Hardware Camera: Standby / Ready</span>
+          </div>
+          <div class="cam-status-actions">
+            <button id="btnRequestCamAccess" class="btn-request-cam" title="Request or switch laptop webcam">
+              🔓 Allow / Start Laptop Camera
+            </button>
+          </div>
+        </div>
+
+        <div class="cam-security-tip" id="camSecurityTip">
+          <span>💡 <strong>Hardware Camera Notice:</strong> Browsers require secure context (<a href="http://localhost:8001/index.html" class="localhost-link">http://localhost:8001/index.html</a>) to access the physical webcam. Click "Allow" when the browser requests permission.</span>
+        </div>
+
+        <!-- Top Toolbar: Channel Selector & Vision Toggle -->
+        <div class="cam-toolbar">
+          <div class="cam-channels-wrap">
+            <button class="cam-channel-btn active" data-cam="1">📷 Cam 1: North Paddy</button>
+            <button class="cam-channel-btn" data-cam="2">📷 Cam 2: East Orchard</button>
+            <button class="cam-channel-btn" data-cam="3">📷 Cam 3: South Gate</button>
+            <button class="cam-channel-btn" data-cam="4">📷 Cam 4: West Solar Grid</button>
+            <button class="cam-channel-btn cam-channel-webcam" data-cam="webcam" id="btnCamChannelWebcam">💻 Laptop Webcam</button>
+          </div>
+          <div class="cam-mode-wrap">
+            <div class="cam-detect-wrap">
+              <span class="cam-detect-label">🎯 Filter:</span>
+              <select id="selectCamAiMode" class="cam-detect-select" aria-label="AI Detection Target Filter">
+                <option value="both" selected>🚶+🐗 Humans & Wildlife</option>
+                <option value="human">🚶 Humans Only (Trespass)</option>
+                <option value="animal">🐗 Wildlife Only (Boars)</option>
+              </select>
+            </div>
+            <button id="btnToggleThermal" class="btn-thermal" title="Toggle Thermal IR False-Color Filter">🔥 Thermal IR: OFF</button>
+            <button id="btnToggleNightVision" class="btn-thermal btn-nvg" title="Toggle Phosphor Night Vision">🟢 NVG: OFF</button>
+            <button id="btnFlipCam" class="btn-thermal btn-flip" title="Mirror / Flip Video Stream">🪞 Mirror</button>
+            <button id="btnSnapCam" class="btn-thermal btn-snap" title="Take a Photo Snapshot of Current Feed">📸 Snapshot</button>
+            <button id="btnToggleWebcam" class="btn-thermal btn-webcam">📷 Webcam: OFF</button>
+          </div>
+        </div>
+
+        <!-- Camera Canvas Viewport -->
+        <div class="cam-viewport-wrap" id="camViewportWrap">
+          <canvas id="aiCamCanvas"></canvas>
+          <video id="webcamVideo" autoplay playsinline muted style="display:none;"></video>
+          <div class="cam-snapshot-flash" id="camSnapshotFlash"></div>
+          <div class="cam-overlay-info">
+            <span class="cam-tag" id="camTagText">CAM 1: NORTH PERIMETER (PADDY FIELD)</span>
+            <div class="cam-overlay-badges">
+              <span class="cam-motion-badge" id="camMotionBadge" title="Live Optical Motion Vector Analysis">
+                <span class="motion-icon">🏃</span>
+                <span id="camMotionLabel">Motion:</span>
+                <span class="motion-bar-track"><span class="motion-bar-level" id="camMotionLevel"></span></span>
+                <span id="camMotionVal">0%</span>
+              </span>
+              <span class="cam-fps" id="camFpsBadge"><span class="live-dot"></span> <span id="camFpsText">AI VISION 30 FPS</span></span>
+            </div>
+          </div>
+          <div class="cam-ai-detection-badge" id="camAiDetectionBadge">
+            🔍 AI Scanning Perimeter... No Breach Detected
+          </div>
+        </div>
+
+        <!-- Camera Control Action Buttons -->
+        <div class="cam-actions-bar">
+          <button id="btnTriggerCamScan" class="btn btn-cam-action">
+            🔍 Run Deep AI Object Scan
+          </button>
+          <button id="btnSimulateHumanInCam" class="btn btn-cam-action btn-cam-human" title="Simulate Human Intruder / Trespasser Movement">
+            🚶 Simulate Human Intruder
+          </button>
+          <button id="btnSimulateBoarInCam" class="btn btn-cam-action btn-cam-danger" title="Simulate Wild Boar Breach">
+            🐗 Simulate Boar Breach
+          </button>
+          <button id="btnCloseCamModal" class="btn btn-cam-cancel">
+            Close Feed
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Number Login & Alert Link Modal -->
+  <div id="mobileAuthModal" class="modal-backdrop hidden">
+    <div class="modal-card mobile-auth-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">📱</span>
+          <div>
+            <h3>Owner Mobile Login & Alert Control</h3>
+            <p class="modal-sub">Link your mobile phone number to authorize system controls and receive instant emergency SMS & siren alerts.</p>
+          </div>
+        </div>
+        <button id="btnCloseMobileAuthModalX" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="mobile-auth-body">
+        <div class="mobile-notice-box">
+          <span class="notice-icon">🛡️</span>
+          <div>
+            <strong>Authorized Remote Security & Control:</strong>
+            <p>Your mobile number is registered as the primary responder for high-voltage breaker trips, animal intrusion deterrent sirens, and field commands.</p>
+          </div>
+        </div>
+
+        <form id="mobileAuthForm" class="mobile-auth-form">
+          <div class="form-group-item">
+            <label for="inputMobileNumber">📱 Owner Mobile Phone Number:</label>
+            <div class="phone-input-wrap">
+              <span class="country-prefix">🇮🇳 +91</span>
+              <input type="tel" id="inputMobileNumber" placeholder="Enter 10-digit mobile number" maxlength="10" pattern="[0-9]{10}" value="7305947022" required autocomplete="tel">
+            </div>
+            <span class="input-hint">Emergency alert SMS and siren calls will be dispatched to this number.</span>
+          </div>
+
+          <div class="form-group-item">
+            <label for="inputOwnerName">👤 Operator / Owner Name:</label>
+            <input type="text" id="inputOwnerName" placeholder="e.g. Kamalish R" value="Kamalish R" required>
+          </div>
+
+          <div class="form-group-item">
+            <label for="selectMobileRole">🏷️ Designation / Role:</label>
+            <select id="selectMobileRole" class="mobile-role-select">
+              <option value="Primary Farm Owner" selected>Primary Farm Owner (Full Control & Alerts)</option>
+              <option value="Chief Security Officer">Chief Security Officer (Siren & Breaker Control)</option>
+              <option value="Field Supervisor">Field Supervisor (Monitoring & Alerts)</option>
+            </select>
+          </div>
+
+          <div class="quick-preset-numbers">
+            <span class="quick-label">⚡ Fast Select Preset Numbers:</span>
+            <div class="preset-chips">
+              <button type="button" class="preset-chip" data-phone="7305947022" data-name="Kamalish R" data-role="Primary Farm Owner">
+                📱 7305947022 (Kamalish R)
+              </button>
+              <button type="button" class="preset-chip" data-phone="9363268490" data-name="Supervisor Rajesh" data-role="Field Supervisor">
+                📱 9363268490 (Supervisor)
+              </button>
+              <button type="button" class="preset-chip" data-phone="9344716302" data-name="Security Desk" data-role="Chief Security Officer">
+                📱 9344716302 (Security Desk)
+              </button>
+            </div>
+          </div>
+
+          <div id="mobileAuthFeedback" class="mobile-feedback hidden"></div>
+
+          <div class="mobile-modal-actions">
+            <button type="submit" id="btnSubmitMobileAuth" class="btn btn-auth-submit">
+              <span>🔐 Verify & Link Mobile for Control</span>
+            </button>
+            <button type="button" id="btnCancelMobileAuth" class="btn btn-auth-cancel">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Real-Time Mobile SMS Notification Toast -->
+  <div id="mobileSmsToast" class="mobile-sms-toast hidden">
+    <div class="toast-phone-icon">📲</div>
+    <div class="toast-content">
+      <div class="toast-header-row">
+        <span class="toast-app-name">AgriShield SMS Alert</span>
+        <span class="toast-time" id="toastTime">Now</span>
+      </div>
+      <div class="toast-phone-target" id="toastTarget">To: +91 73059 47022</div>
+      <p class="toast-msg-text" id="toastMsgText">🚨 Perimeter Alert: High voltage surge detected!</p>
+    </div>
+    <button id="btnCloseSmsToast" class="toast-close" title="Dismiss notification">&times;</button>
+  </div>
+
+  <!-- SQLite Database Inspector Modal -->
+  <div id="dbInspectorModal" class="modal-backdrop hidden">
+    <div class="modal-card db-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">🗄️</span>
+          <div>
+            <h3>AgriShield SQLite Database & FastAPI Core</h3>
+            <p class="modal-sub">Real-time persistent database engine telemetry, schema inspector & REST API hub.</p>
+          </div>
+        </div>
+        <button id="btnCloseDbModalX" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="db-modal-body">
+        <div class="db-stats-grid">
+          <div class="db-stat-item">
+            <span class="db-stat-label">Database Engine</span>
+            <span class="db-stat-val" id="dbEngineVal">SQLite 3 (Embedded)</span>
+          </div>
+          <div class="db-stat-item">
+            <span class="db-stat-label">Database File</span>
+            <span class="db-stat-val mono" id="dbFileVal">agri_fence.db</span>
+          </div>
+          <div class="db-stat-item">
+            <span class="db-stat-label">Stored Security Logs</span>
+            <span class="db-stat-val" id="dbLogCountVal">0 records</span>
+          </div>
+          <div class="db-stat-item">
+            <span class="db-stat-label">AI Camera Detections</span>
+            <span class="db-stat-val" id="dbDetectionsCountVal">0 records</span>
+          </div>
+          <div class="db-stat-item">
+            <span class="db-stat-label">Archived Snapshots</span>
+            <span class="db-stat-val" id="dbSnapshotsCountVal">0 frames</span>
+          </div>
+          <div class="db-stat-item">
+            <span class="db-stat-label">Database File Size</span>
+            <span class="db-stat-val" id="dbSizeVal">0 KB</span>
+          </div>
+        </div>
+
+        <div class="db-tables-overview">
+          <h4>📊 Active Database Tables in SQLite:</h4>
+          <ul class="db-table-list">
+            <li><strong>system_status:</strong> Stores live voltage (kV), breaker circuit state, siren mode, risk level.</li>
+            <li><strong>security_logs:</strong> Persistent history of emergency alerts, push tests, SMS dispatches.</li>
+            <li><strong>mobile_auth:</strong> Registered farm owner mobile phone credentials and authorization.</li>
+            <li><strong>camera_detections:</strong> Computer vision logs for human movement, boar breach, confidence & sector.</li>
+            <li><strong>camera_snapshots:</strong> Base64 image frames captured by laptop webcam & CCTV cameras.</li>
+          </ul>
+        </div>
+
+        <div class="db-modal-actions">
+          <a href="/docs" target="_blank" class="btn btn-db-docs">
+            ⚡ Open Interactive Swagger API Docs (/docs)
+          </a>
+          <button id="btnRefreshDbStats" class="btn btn-db-refresh">
+            🔄 Refresh Database Telemetry
+          </button>
+          <button id="btnCloseDbModal" class="btn btn-db-close">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

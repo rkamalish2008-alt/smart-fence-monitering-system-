@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "AgroSmart AI",
+    "slug": "agrosmart-ai",
+    "version": "1.2.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#166534"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.agrosmart.farmer"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#166534"
+      },
+      "package": "ai.agrosmart.farmer"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
