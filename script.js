@@ -1,6 +1,6 @@
 /**
  * Smart Agriculture Electric Fence Monitoring System 🌾⚡3D
- * JavaScript Dashboard Engine — CAD 6-Strand 3D Isometric Fence Engine, Web Audio Siren, 5-Number Dispatch System & AgriShield AI Assistant
+ * JavaScript Dashboard Engine — CAD 6-Strand 3D Isometric Fence Engine, Web Audio Siren, Mobile Owner Auth, AI Camera Vision & AgriShield AI Assistant
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -2407,7 +2407,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (camStatusDot) camStatusDot.className = 'cam-status-dot denied';
         if (camStatusText) {
           if (!isSecureContext) {
-            camStatusText.innerHTML = `⚠️ Laptop Webcam requires Secure Context (<a href="http://localhost:8000/index.html" class="localhost-link">localhost:8000</a>)`;
+            const activePort = window.location.port || '8001';
+            const localUrl = `http://localhost:${activePort}/index.html`;
+            camStatusText.innerHTML = `⚠️ Laptop Webcam requires Secure Context (<a href="${localUrl}" class="localhost-link">localhost:${activePort}</a>)`;
           } else {
             camStatusText.textContent = 'Laptop Hardware Camera: Browser API Not Supported';
           }
@@ -2458,7 +2460,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCameraStatusBanner();
         if (userInitiated) {
           if (!isSecureContext) {
-            alert("Physical laptop camera hardware access requires a secure origin (http://localhost:8000/index.html or HTTPS). Modern browsers block webcams on LAN IP addresses.");
+            const activePort = window.location.port || '8001';
+            alert(`Physical laptop camera hardware access requires a secure origin (http://localhost:${activePort}/index.html or HTTPS). Modern browsers block webcams on LAN IP addresses.`);
           } else {
             alert("Camera API is not supported on this device/browser.");
           }
